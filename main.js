@@ -343,3 +343,129 @@ addEventListener('resize', () => { const h = $('#chart-volume'); if (h && (h.cli
   });
 })();
 })();
+
+/* ============ Claude City: agent panel + chat (demo) ============ */
+(function ccPanel() {
+  const list = document.getElementById('cc-list'); if (!list) return;
+  const $1 = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+  const D = [
+    { id: 'kern', name: 'Cité Kern', color: '#2f7fa8', desc: 'Client work: research, proposals, deliverables.' },
+    { id: 'hack', name: 'Port du Hackathon', color: '#d9822b', desc: 'Hackathon projects: Pullback and a mobile app.' },
+    { id: 'admin', name: 'Administrateur de Claude City', color: '#7a5cc2', desc: 'Inspectors who look for ways to improve the city itself.' },
+  ];
+  const A = [
+    { id: 'orion', name: 'Orion', d: 'kern', color: '#ff6b5a', hair: '#1a130e', skin: '#f0c8a0', st: 'working', task: 'Quarterly regulatory watch summary', act: '✍️ Writing summary.md',
+      first: 'Hi! I am halfway through the summary. Three sources read, one page drafted.' },
+    { id: 'quartz', name: 'Quartz', d: 'kern', color: '#8a6cf0', hair: '#e8a33d', skin: '#c98b5a', st: 'done', task: 'Proposal deck for a tender', act: '✅ Finished just now',
+      first: 'The deck is ready: 12 slides, all in the house style. Want me to shorten anything?' },
+    { id: 'flocon', name: 'Flocon', d: 'hack', color: '#b07ee0', hair: '#3a2b21', skin: '#8d5a3b', st: 'working', task: 'Fix search with accents', act: '🧪 Running the tests',
+      first: 'Found it: “é” and “e” were not matched. Running the tests again now.' },
+    { id: 'pixel', name: 'Pixel', d: 'hack', color: '#f0a868', hair: '#7a4a24', skin: '#f3d2b0', st: 'working', task: '“My tasks” screen of the mobile app', act: '💬 Delegating: explore an API',
+      first: 'I sent Noisette to read an API for me while I sketch the screen.' },
+    { id: 'noisette', name: 'Noisette', d: 'hack', parent: 'pixel', color: '#e05aa8', hair: '#1a130e', skin: '#a86a45', st: 'done', task: 'Explore the Screenpipe API', act: '✅ Finished just now',
+      first: 'Done exploring! I left my notes for Pixel.' },
+    { id: 'indigo', name: 'Indigo', d: 'admin', color: '#4a8fe0', hair: '#5a2a7a', skin: '#f0c8a0', st: 'done', task: 'Ergonomics inspection of Claude City', act: '✅ Finished just now',
+      first: 'Inspection done: bubbles should stay readable at every zoom level.' },
+    { id: 'vanille', name: 'Vanille', d: 'admin', color: '#5cc26a', hair: '#1a130e', skin: '#f3d2b0', st: 'waiting', task: 'Interactivity inspection of Claude City', act: '❓ Finished with a question',
+      first: 'Quick question before I go on: should I start with the mini‑map, or with clicking on buildings?', quick: ['Start with the mini-map', 'Clicking on buildings first'] },
+  ];
+  const REPLIES = [
+    n => `Got it! I'll write that in my notebook 📒`,
+    n => `On it. Walking to the 🧠 Thinking House now…`,
+    n => `Nice idea! I'll report back when it's done ✅`,
+    n => `Noted. ${n === 'Vanille' ? 'Mini‑map it is!' : 'Back to work 🔨'}`,
+  ];
+  const ST = { working: 'Working', waiting: 'Waiting', done: 'Done' };
+  const chats = {};   // id -> [{who, text}]
+  let filter = 'all', ri = 0;
+
+  function avatar(a, px = 3) {
+    // 10 x 12 pixel character
+    const g = [
+      '..HHHHHH..', '.HHHHHHHH.', '.HSSSSSSH.', '.SSESSESS.', '.SSSSSSSS.', '..SSMMSS..',
+      '.BBBBBBBB.', 'SBBBBBBBBS', 'SBBBBBBBBS', '..PPPPPP..', '..PP..PP..', '..KK..KK..'];
+    const c = { H: a.hair, S: a.skin, E: '#1a130e', M: '#c0504a', B: a.color, P: '#3a3a52', K: '#1a130e' };
+    let r = '';
+    g.forEach((row, y) => [...row].forEach((ch, x) => { if (c[ch]) r += `<rect x="${x}" y="${y}" width="1" height="1" fill="${c[ch]}"/>`; }));
+    return `<svg class="avatar" width="${10 * px}" height="${12 * px}" viewBox="0 0 10 12" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`;
+  }
+  function counters() {
+    const n = s => A.filter(a => a.st === s).length;
+    $1('#cc-counters').innerHTML = `<span>● ${n('working')} working</span><span class="${n('waiting') ? 'alert' : ''}">✋ ${n('waiting')} waiting for you</span><span>✅ ${n('done')} done</span>`;
+  }
+  function filters() {
+    const n = s => s === 'all' ? A.length : A.filter(a => a.st === s).length;
+    $1('#cc-filters').innerHTML = ['all', 'working', 'waiting', 'done'].map(f =>
+      `<button data-f="${f}" class="${f === filter ? 'on' : ''}">${f === 'all' ? 'All' : ST[f]} · ${n(f)}</button>`).join('');
+  }
+  function renderList() {
+    filters(); counters();
+    let h = '';
+    for (const d of D) {
+      const ags = A.filter(a => a.d === d.id && (filter === 'all' || a.st === filter));
+      if (!ags.length) continue;
+      h += `<div class="cc-district"><i style="background:${d.color}"></i>${d.name}</div>`;
+      for (const a of ags) h += `<button class="cc-agent${a.parent ? ' sub' : ''}" data-id="${a.id}" aria-label="Open ${a.name}">
+        ${avatar(a, a.parent ? 2.6 : 3)}<span><span class="nm" style="color:${a.color}">${a.parent ? '<span class="sub-mark">↳</span>' : ''}${a.name}</span>
+        <span class="tk">${a.task}</span><span class="ac">${a.act}</span></span><span class="st ${a.st}">${ST[a.st]}</span></button>`;
+    }
+    list.innerHTML = h || '<p class="msg sys">No agent here.</p>';
+  }
+  function renderDistricts() {
+    $1('#cc-districts').innerHTML = D.map(d => {
+      const ags = A.filter(a => a.d === d.id);
+      return `<div class="cc-dcard" style="--c:${d.color}"><b>${d.name}</b><p>${d.desc} · ${ags.length} agents</p><div class="faces">${ags.map(a => avatar(a, 2.4)).join('')}</div></div>`;
+    }).join('');
+  }
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function open(id) {
+    const a = A.find(x => x.id === id), d = D.find(x => x.id === a.d), det = $1('#cc-detail');
+    chats[id] = chats[id] || [{ who: 'agent', text: a.first }];
+    det.innerHTML = `<div class="cc-dhead"><button class="cc-back" id="cc-back">← Back</button>${avatar(a, 3.4)}
+      <div><div class="nm" style="color:${a.color}">${a.name}</div><div class="meta">${d.name} · <span class="st ${a.st}">${ST[a.st]}</span></div><div class="meta">${a.task}</div></div></div>
+      <div class="cc-chat" id="cc-chat" aria-live="polite"></div>
+      <div class="cc-quick" id="cc-quick">${(a.st === 'waiting' && a.quick ? a.quick : []).map(q => `<button>${q}</button>`).join('')}</div>
+      <form class="cc-form" id="cc-form"><textarea id="cc-text" placeholder="Write to ${a.name}…" aria-label="Message to ${a.name}"></textarea><button type="submit">Send</button></form>
+      <p class="cc-note">🎮 Demo: messages stay in your browser.</p>`;
+    $1('#cc-list-view').hidden = true; $1('#cc-districts').hidden = true; det.hidden = false;
+    drawChat(id);
+    $1('#cc-back').onclick = close;
+    const send = text => {
+      text = text.trim(); if (!text) return;
+      chats[id].push({ who: 'me', text }); $1('#cc-quick').innerHTML = '';
+      drawChat(id, true);
+      setTimeout(() => {
+        chats[id].push({ who: 'agent', text: REPLIES[ri++ % REPLIES.length](a.name) });
+        if (a.st === 'waiting') { a.st = 'working'; a.act = '🧠 Back to work'; }
+        drawChat(id); renderList();
+        const m = det.querySelector('.meta .st'); if (m) { m.className = 'st ' + a.st; m.textContent = ST[a.st]; }
+      }, 1100);
+    };
+    $1('#cc-form').onsubmit = e => { e.preventDefault(); const t = $1('#cc-text'); send(t.value); t.value = ''; };
+    $1('#cc-text').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $1('#cc-form').requestSubmit(); } };
+    $$('#cc-quick button').forEach(b => b.onclick = () => send(b.textContent));
+    if (matchMedia('(hover: hover)').matches) $1('#cc-text').focus({ preventScroll: true });
+  }
+  function drawChat(id, typing) {
+    const a = A.find(x => x.id === id), box = $1('#cc-chat');
+    box.innerHTML = chats[id].map(m => m.who === 'me'
+      ? `<div class="msg me"><span class="who">You</span>${esc(m.text)}</div>`
+      : `<div class="msg agent"><span class="who" style="color:${a.color};filter:brightness(.7)">${a.name}</span>${esc(m.text)}</div>`).join('')
+      + (typing ? '<div class="msg agent typing"><span></span><span></span><span></span></div>' : '');
+    box.scrollTop = box.scrollHeight;
+  }
+  function close() { $1('#cc-detail').hidden = true; showTab(tab); }
+  let tab = 'agents';
+  function showTab(t) {
+    tab = t;
+    $$('.cc-tabs button').forEach(b => { b.classList.toggle('on', b.dataset.tab === t); b.setAttribute('aria-selected', b.dataset.tab === t); });
+    $1('#cc-detail').hidden = true;
+    $1('#cc-list-view').hidden = t !== 'agents'; $1('#cc-districts').hidden = t !== 'districts';
+  }
+  $$('.cc-tabs button').forEach(b => b.onclick = () => showTab(b.dataset.tab));
+  $1('#cc-filters').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) { filter = b.dataset.f; renderList(); } });
+  list.addEventListener('click', e => { const b = e.target.closest('.cc-agent'); if (b) open(b.dataset.id); });
+  $1('#cc-districts').addEventListener('click', () => {});
+  renderList(); renderDistricts();
+})();

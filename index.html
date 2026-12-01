@@ -118,20 +118,41 @@
 
   <!-- ======================= 02 CLAUDE CITY ======================= -->
   <section id="claude-city" class="project" data-district="Workshop district">
-    <div class="wrap split wide-media">
-      <header class="p-head reveal">
-        <p class="district"><span>02</span> Side project · 2026</p>
-        <h2>Claude City</h2>
-        <p class="p-sub">My AI agents, living in a pixel‑art town. Every working session becomes a little character walking around the city, so I can see at a glance who is busy and who has finished.</p>
-        <ul class="tags"><li>Pixel art</li><li>Canvas</li><li>Python</li><li>Runs 100% locally</li></ul>
-        <p class="hint-line">Move your cursor over the town to look closer.</p>
+    <div class="wrap">
+      <header class="p-head cc-head reveal">
+        <div>
+          <p class="district"><span>02</span> Side project · 2026</p>
+          <h2>Claude City</h2>
+          <p class="p-sub">My AI agents, living in a pixel‑art town. Every working session becomes a little character walking between the houses of its district, so I can see at a glance who is busy, who is waiting for me and who has finished.</p>
+        </div>
+        <div>
+          <ul class="tags"><li>Pixel art</li><li>Canvas</li><li>Python</li><li>Runs 100% locally</li></ul>
+          <p class="hint-line">Hover the town to look closer. Click an agent on the right to write to them.</p>
+        </div>
       </header>
-      <div class="game-window px-box reveal" id="city-window">
-        <div class="gw-bar"><span class="gw-dot"></span><span class="gw-dot"></span><span class="gw-dot"></span><span class="gw-title">claude city · live</span>
-          <button class="gw-btn" id="city-pause" aria-pressed="false">Pause</button></div>
-        <div class="gw-screen" id="city-screen">
-          <img id="city-img" src="assets/claude-city.webp" data-still="assets/claude-city-poster.jpg" alt="Animated view of Claude City: a pixel-art town with rivers, houses, a central plaza with a fountain, and small characters walking around." width="1200" height="720" loading="lazy">
-          <div class="lens" id="city-lens" aria-hidden="true"></div>
+
+      <div class="cc-window px-box reveal" id="city-window">
+        <div class="cc-top">
+          <svg class="logo" width="24" height="24" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="7" width="12" height="8" fill="#d8c9a8"/><path d="M1 8h14v-1h-1v-1h-1v-1h-1v-1h-1v-1h-1v-1h-4v1h-1v1h-1v1h-1v1h-1v1h-1z" fill="#b4472f"/><rect x="7" y="10" width="3" height="5" fill="#6d4527"/></svg>
+          <span class="cc-word">Claude City</span>
+          <span class="cc-pill demo">Demo</span>
+          <span class="cc-counters" id="cc-counters"></span>
+          <button class="gw-btn" id="city-pause" aria-pressed="false">Pause</button>
+        </div>
+        <div class="cc-body">
+          <div class="gw-screen" id="city-screen">
+            <img id="city-img" src="assets/claude-city-full.webp" data-still="assets/claude-city-full-poster.jpg" alt="Animated view of the whole of Claude City: three districts with their houses, two rivers, a central plaza with a fountain, windmill and lighthouse, and small characters walking around." width="1000" height="1020" loading="lazy">
+            <div class="lens" id="city-lens" aria-hidden="true"></div>
+          </div>
+          <aside class="cc-panel" id="cc-panel" aria-label="Agents">
+            <div class="cc-tabs" role="tablist"><button class="on" role="tab" aria-selected="true" data-tab="agents">Agents</button><button role="tab" aria-selected="false" data-tab="districts">Districts</button></div>
+            <div id="cc-list-view">
+              <div class="cc-filters" id="cc-filters" role="group" aria-label="Filter agents"></div>
+              <div class="cc-list" id="cc-list"></div>
+            </div>
+            <div class="cc-list" id="cc-districts" hidden></div>
+            <div class="cc-detail" id="cc-detail" hidden></div>
+          </aside>
         </div>
       </div>
     </div>
