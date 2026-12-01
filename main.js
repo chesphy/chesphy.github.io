@@ -350,15 +350,20 @@ addEventListener('resize', () => { const h = $('#chart-volume'); if (h && (h.cli
   const $1 = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];
   const D = [
-    { id: 'kern', name: 'Cité Kern', color: '#2f7fa8', desc: 'Client work: research, proposals, deliverables.' },
+    { id: 'papiers', name: 'Papier administratif', color: '#2f7fa8', desc: 'Taxes, letters and paperwork, handled calmly.' },
     { id: 'hack', name: 'Port du Hackathon', color: '#d9822b', desc: 'Hackathon projects: Pullback and a mobile app.' },
+    { id: 'auto', name: 'Automatisation tâche', color: '#2e9e6a', desc: 'Small repetitive tasks that now run by themselves.' },
     { id: 'admin', name: 'Administrateur d’Agent City', color: '#7a5cc2', desc: 'Inspectors who look for ways to improve the city itself.' },
   ];
   const A = [
-    { id: 'orion', name: 'Orion', d: 'kern', color: '#ff6b5a', hair: '#1a130e', skin: '#f0c8a0', st: 'working', task: 'Quarterly regulatory watch summary', act: '✍️ Writing summary.md',
-      first: 'Hi! I am halfway through the summary. Three sources read, one page drafted.' },
-    { id: 'quartz', name: 'Quartz', d: 'kern', color: '#8a6cf0', hair: '#e8a33d', skin: '#c98b5a', st: 'done', task: 'Proposal deck for a tender', act: '✅ Finished just now',
-      first: 'The deck is ready: 12 slides, all in the house style. Want me to shorten anything?' },
+    { id: 'orion', name: 'Orion', d: 'papiers', color: '#ff6b5a', hair: '#1a130e', skin: '#f0c8a0', st: 'working', task: 'Prepare the tax return', act: '✍️ Writing checklist_taxes.md',
+      first: 'Hi! I gathered the receipts and I am listing the boxes you need to fill in.' },
+    { id: 'quartz', name: 'Quartz', d: 'papiers', color: '#8a6cf0', hair: '#e8a33d', skin: '#c98b5a', st: 'done', task: 'Subscription cancellation letter', act: '✅ Finished just now',
+      first: 'Your cancellation letter is ready to print and sign. Want a more formal tone?' },
+    { id: 'saphir', name: 'Saphir', d: 'auto', color: '#3fbf8a', hair: '#2a4a7a', skin: '#e8b890', st: 'working', task: 'Sort invoices received by e‑mail', act: '🧪 Filing 12 invoices',
+      first: 'Every Monday I file your PDF invoices in the right folder. 12 done this week!' },
+    { id: 'echo', name: 'Écho', d: 'auto', color: '#f2c94c', hair: '#5a3a22', skin: '#f3d2b0', st: 'done', task: 'Automatic weekly summary', act: '✅ Finished just now',
+      first: 'Your Friday summary is ready: what you did this week, in five lines.' },
     { id: 'flocon', name: 'Flocon', d: 'hack', color: '#b07ee0', hair: '#3a2b21', skin: '#8d5a3b', st: 'working', task: 'Fix search with accents', act: '🧪 Running the tests',
       first: 'Found it: “é” and “e” were not matched. Running the tests again now.' },
     { id: 'pixel', name: 'Pixel', d: 'hack', color: '#f0a868', hair: '#7a4a24', skin: '#f3d2b0', st: 'working', task: '“My tasks” screen of the mobile app', act: '💬 Delegating: explore an API',
@@ -468,4 +473,31 @@ addEventListener('resize', () => { const h = $('#chart-volume'); if (h && (h.cli
   list.addEventListener('click', e => { const b = e.target.closest('.cc-agent'); if (b) open(b.dataset.id); });
   $1('#cc-districts').addEventListener('click', () => {});
   renderList(); renderDistricts();
+})();
+
+/* ============ Pullback: features synced with the demo video ============ */
+(function pullbackVideo() {
+  const v = document.getElementById('pb-video'); if (!v) return;
+  const btns = [...document.querySelectorAll('#pb-features button')];
+  const play = document.getElementById('pb-play');
+  const seg = btns.map(b => [+b.dataset.t, +b.dataset.end]);
+  let cur = -1;
+  function sync() {
+    const t = v.currentTime;
+    let i = seg.findIndex(([a, e]) => t >= a && t < e); if (i < 0) i = seg.length - 1;
+    if (i !== cur) { cur = i; btns.forEach((b, k) => b.classList.toggle('on', k === i)); }
+    const [a, e] = seg[i]; btns[i].style.setProperty('--p', Math.min(1, (t - a) / (e - a)));
+    if (!v.paused) requestAnimationFrame(sync);
+  }
+  v.addEventListener('play', () => { requestAnimationFrame(sync); play.textContent = '❚❚'; play.setAttribute('aria-label', 'Pause the demo'); });
+  v.addEventListener('pause', () => { play.textContent = '▶'; play.setAttribute('aria-label', 'Play the demo'); });
+  v.addEventListener('seeked', sync);
+  btns.forEach(b => b.addEventListener('click', () => { v.currentTime = +b.dataset.t + 0.05; if (v.paused) v.play().catch(() => {}); sync(); }));
+  play.addEventListener('click', () => v.paused ? v.play().catch(() => {}) : v.pause());
+  btns[0].classList.add('on'); cur = 0;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && !reducedMotion) v.play().catch(() => {});
+    else v.pause();
+  }, { threshold: .4 }).observe(v);
 })();

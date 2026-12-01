@@ -136,7 +136,7 @@
         </div>
         <div class="cc-body">
           <div class="gw-screen" id="city-screen">
-            <img id="city-img" src="assets/agent-city.webp" data-still="assets/agent-city-poster.jpg" alt="Animated view of the whole of Agent City: three districts with their houses, two rivers, a central plaza with a fountain, windmill and lighthouse, and small characters walking around." width="1000" height="1020" loading="lazy">
+            <img id="city-img" src="assets/agent-city.webp" data-still="assets/agent-city-poster.jpg" alt="Animated view of the whole of Agent City: four districts with their houses, two rivers, a central plaza with a fountain, windmill and lighthouse, and small characters walking around." width="1000" height="1020" loading="lazy">
             <div class="lens" id="city-lens" aria-hidden="true"></div>
           </div>
           <aside class="cc-panel" id="cc-panel" aria-label="Agents">
@@ -155,28 +155,31 @@
 
   <!-- ======================= 03 PULLBACK ======================= -->
   <section id="pullback" class="project" data-district="Harbour district">
-    <div class="wrap split rev">
-      <header class="p-head reveal">
-        <p class="district"><span>03</span> Hackathon · October 2026</p>
-        <h2>Pullback</h2>
-        <p class="award">🏆 3rd Prize · Screenpipe × 42Entrepreneurs Hackathon</p>
-        <p class="p-sub">A small menu‑bar companion for macOS and Windows. One gesture, and the context of your day comes back to you.</p>
-        <ul class="tags"><li>Desktop app</li><li>Local‑first</li><li>macOS · Windows</li></ul>
-        <p class="hint-line">Try it: drag the handle down.</p>
-      </header>
-      <div class="desk px-box reveal" id="desk">
-        <div class="menubar"><span class="mb-apple"></span><span>Finder</span><span>File</span><span>Edit</span><span class="mb-right"><span class="mb-icon" title="Pullback"></span><span class="mb-clock" id="mb-clock">09:41</span></span></div>
-        <div class="drawer" id="drawer" style="--pull:0">
-          <div class="drawer-inner">
-            <p class="dr-title">Your day</p>
-            <div class="timeline" aria-hidden="true">
-              <span style="--w:22%;--c:#3987e5"></span><span style="--w:14%;--c:#e8a33d"></span><span style="--w:30%;--c:#199e70"></span><span style="--w:10%;--c:#d95926"></span><span style="--w:24%;--c:#9aa3b5"></span>
-            </div>
-            <div class="dr-cards" aria-hidden="true"><i></i><i></i><i></i></div>
-          </div>
-          <button class="handle" id="handle" aria-label="Pull down to open Pullback"><span></span></button>
+    <div class="wrap">
+      <header class="p-head pb-head reveal">
+        <div>
+          <p class="district"><span>03</span> Hackathon · 42 Paris · October 16–18, 2026</p>
+          <h2><span class="pb-dot" aria-hidden="true"></span>Pullback</h2>
+          <p class="pb-tag">Never lose what you did (or what your agents did).</p>
         </div>
-        <div class="desk-wall" aria-hidden="true"><div class="win w1"></div><div class="win w2"></div></div>
+        <div>
+          <p class="award">🏆 3rd Prize · Screenpipe × 42Entrepreneurs Hackathon</p>
+          <ul class="tags"><li>macOS</li><li>Windows</li><li>Local‑first</li></ul>
+        </div>
+      </header>
+
+      <div class="pb-stage reveal">
+        <ol class="pb-features" id="pb-features">
+          <li><button data-t="0" data-end="2.6"><span class="pb-eyebrow">One gesture</span><b>Pull it down</b><span class="pb-desc">A small icon in your menu bar. Pull it, and Pullback opens over whatever you are doing.</span><i class="pb-bar"></i></button></li>
+          <li><button data-t="2.6" data-end="6.2"><span class="pb-eyebrow">Design</span><b>An ergonomic, user‑friendly design</b><span class="pb-desc">One bar, always one click away. Pull it down and your whole day is there.</span><i class="pb-bar"></i></button></li>
+          <li><button data-t="6.2" data-end="14.2"><span class="pb-eyebrow">Main feature</span><b>The discussion panel</b><span class="pb-desc">Ask it anything about your day. It even reminds you what you forgot to do.</span><i class="pb-bar"></i></button></li>
+          <li><button data-t="14.2" data-end="22.2"><span class="pb-eyebrow">While you are away</span><b>Your agent, step by step</b><span class="pb-desc">See every step your agent takes when you are not there, then open what it created in one click.</span><i class="pb-bar"></i></button></li>
+          <li><button data-t="22.2" data-end="24.2"><span class="pb-eyebrow">And also</span><b>Works on Windows too</b><span class="pb-desc">The same experience on macOS and Windows.</span><i class="pb-bar"></i></button></li>
+        </ol>
+        <div class="pb-screen px-box">
+          <video id="pb-video" src="assets/pullback-demo.mp4" poster="assets/pullback-poster.jpg" muted playsinline loop preload="metadata" aria-label="Pullback demo video: the menu bar icon is pulled down, the day timeline appears, a question is asked in the discussion panel, an agent's steps are reviewed, then the Windows version."></video>
+          <button class="pb-play" id="pb-play" aria-label="Pause the demo">❚❚</button>
+        </div>
       </div>
     </div>
   </section>
