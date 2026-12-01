@@ -22,8 +22,18 @@
   --serif: Georgia, "Palatino Linotype", serif;
   --sans: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
   --pixel: "Silkscreen", "Courier New", monospace;
+  --pixel-big: "Press Start 2P", "Silkscreen", "Courier New", monospace;
+  --fun: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
   color-scheme: dark;
 }
+/* name in a pixel font, intro in a rounded friendly font */
+.wordmark { font-family: var(--pixel-big) !important; font-weight: 400 !important; font-size: 16px !important; letter-spacing: 1px !important; }
+.hero h1 { font-family: var(--pixel-big) !important; font-weight: 400 !important; font-size: clamp(32px, 8vw, 64px) !important; line-height: 1.2 !important; letter-spacing: 2px !important; text-shadow: 4px 4px 0 var(--brick), 7px 7px 0 var(--px-dark) !important; margin: 6px 0 4px !important; }
+.hero-card { max-width: 720px !important; }
+.lead { font-family: var(--fun); font-size: 17px; line-height: 1.55; max-width: 60ch; }
+.lead p { margin: 0 0 12px; }
+.lead p:last-child { margin-bottom: 0; }
+.lead b { color: var(--cream); font-weight: 600; }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 64px; }
