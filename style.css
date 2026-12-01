@@ -486,3 +486,9 @@ img { max-width: 100%; display: block; }
 @media (max-width: 640px) {
   .cta-start { font-size: 13px; padding: 16px 20px; gap: 10px; white-space: nowrap; }
 }
+/* CV links */
+.nav a.nav-cv { background: var(--gold); color: var(--px-dark); border-color: var(--px-dark); font-weight: 700; box-shadow: inset 0 2px 0 #ffd58f; }
+.nav a.nav-cv:hover { border-color: var(--cream); }
+.cta-chips a.chip-cv { background: #4a3a1fcc; box-shadow: inset 0 0 0 2px #e8a33d, 3px 3px 0 #1a130ecc; }
+.cta-chips a.chip-cv i { font-style: normal; font-size: 12px; background: transparent; padding: 0 2px; }
+@media (max-width: 640px) { .nav a.nav-cv { display: none; } }
