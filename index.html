@@ -37,23 +37,46 @@
 
 <main>
   <!-- ======================= HERO ======================= -->
-  <section id="top" class="hero">
-    <canvas id="meadow" aria-hidden="true"></canvas>
-    <div class="hero-card px-box reveal">
-      <p class="sign">Welcome to my town</p>
-      <h1>Zhou Qi</h1>
-      <p class="role">AI Consultant Intern · Data Science &amp; Multilingual NLP</p>
-      <div class="lead">
-        <p>Engineering student at École Centrale de Lyon and former research student at the University of Tokyo. I study how people talk online across languages, and I build small AI tools that are fun to use.</p>
-        <p>I <b>love learning new things</b>. I taught myself Chinese and Japanese, and right now I'm diving into how companies use <b>LLMs, coding agents, automation and the business of AI</b>.</p>
-        <p>I enjoy meeting new people in all kinds of places: <b>hackathons, AI conferences, building nights</b>… I'm looking to join a <b>fun team</b> where I can keep learning and put all my skills to work.</p>
-      </div>
-      <ul class="langs" aria-label="Languages">
-        <li><b>FR</b> Français</li><li><b>中</b> 中文</li><li><b>日</b> 日本語</li><li><b>EN</b> English</li>
-      </ul>
-      <a class="btn btn-gold" href="#research">Visit the projects <span aria-hidden="true">↓</span></a>
+  <section id="top" class="hero hero2">
+    <div class="hero-bg" id="hero-bg" aria-hidden="true">
+      <img src="assets/agent-city.webp" alt="" width="1000" height="1020">
     </div>
-    <p class="scroll-hint" aria-hidden="true">scroll</p>
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="bubbles" id="bubbles" aria-hidden="true"></div>
+
+    <div class="hero-inner">
+      <div class="hero-title reveal">
+        <p class="sign">Welcome to my town</p>
+        <h1>Zhou Qi</h1>
+        <p class="role">AI Consultant Intern · Data Science &amp; Multilingual NLP</p>
+      </div>
+
+      <div class="hero-cards">
+        <article class="hcard reveal" tabindex="0">
+          <span class="hc-icon" aria-hidden="true">🎓</span>
+          <h3>Who I am</h3>
+          <p>Engineering student at <b>École Centrale de Lyon</b>, former research student at the <b>University of Tokyo</b>. I study how people talk online across languages and build small AI tools that are fun to use.</p>
+        </article>
+        <article class="hcard reveal" tabindex="0">
+          <span class="hc-icon" aria-hidden="true">📚</span>
+          <h3>Always learning</h3>
+          <p>I <b>love learning new things</b>. I taught myself Chinese and Japanese, and right now I'm diving into <b>LLMs, coding agents, automation and the business of AI</b>.</p>
+          <ul class="langs" aria-label="Languages"><li><b>FR</b></li><li><b>中文</b></li><li><b>日本語</b></li><li><b>EN</b></li></ul>
+        </article>
+        <article class="hcard reveal" tabindex="0">
+          <span class="hc-icon" aria-hidden="true">🤝</span>
+          <h3>Let's meet</h3>
+          <p>I enjoy meeting new people in all kinds of places: <b>hackathons, AI conferences, building nights</b>… I'm looking to join a <b>fun team</b> where I can keep learning and put all my skills to work.</p>
+        </article>
+      </div>
+
+      <div class="hero-cta reveal">
+        <a class="cta-start" href="#research"><span class="cta-tri" aria-hidden="true">▶</span> Visit the projects <span class="cta-arrow" aria-hidden="true">↓</span></a>
+        <nav class="cta-chips" aria-label="Jump to a project">
+          <a href="#research"><i>01</i>Research</a><a href="#agent-city"><i>02</i>Agent City</a><a href="#pullback"><i>03</i>Pullback</a><a href="#hickathon"><i>04</i>Hi!ckathon</a>
+        </nav>
+      </div>
+    </div>
   </section>
 
   <!-- ======================= 01 RESEARCH ======================= -->

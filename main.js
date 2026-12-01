@@ -501,3 +501,47 @@ addEventListener('resize', () => { const h = $('#chart-volume'); if (h && (h.cli
     else v.pause();
   }, { threshold: .4 }).observe(v);
 })();
+
+/* ============ Hero v2: parallax city, tilt cards, agent bubbles ============ */
+(function hero2() {
+  const hero = document.querySelector('.hero2'); if (!hero) return;
+  const bg = document.getElementById('hero-bg');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  // parallax background
+  if (fine && !reducedMotion) hero.addEventListener('pointermove', e => {
+    const r = hero.getBoundingClientRect(), dx = (e.clientX - r.left) / r.width - .5, dy = (e.clientY - r.top) / r.height - .5;
+    bg.style.setProperty('--px', (-dx * 28).toFixed(1) + 'px'); bg.style.setProperty('--py', (-dy * 20).toFixed(1) + 'px');
+  });
+  // tilt + spotlight cards
+  document.querySelectorAll('.hcard').forEach(c => {
+    c.addEventListener('pointermove', e => {
+      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      c.style.setProperty('--mx', (x * 100) + '%'); c.style.setProperty('--my', (y * 100) + '%');
+      if (fine && !reducedMotion) { c.style.setProperty('--rx', ((.5 - y) * 10).toFixed(2) + 'deg'); c.style.setProperty('--ry', ((x - .5) * 12).toFixed(2) + 'deg'); }
+    });
+    c.addEventListener('pointerleave', () => { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); });
+  });
+  // floating agent bubbles
+  const box = document.getElementById('bubbles');
+  const LINES = ['🧠 thinking…', '✅ tests passed', '📚 learning 日本語', '✍️ writing report.md', '🎉 3rd prize!', '🔭 reading the docs',
+    '🤖 agent step 3/5', '☕ coffee break', '💬 asking Zhou Qi', '📊 plotting results', '🧪 running the build', '🌸 こんにちは', '🐼 你好!', '🥐 bonjour !'];
+  const COLS = ['#ff6b5a', '#8a6cf0', '#3fbf8a', '#f2c94c', '#4a8fe0', '#e05aa8', '#f0a868'];
+  const face = c => `<svg width="16" height="19" viewBox="0 0 10 12" shape-rendering="crispEdges"><rect x="2" y="0" width="6" height="2" fill="#1a130e"/><rect x="2" y="2" width="6" height="4" fill="#f3d2b0"/><rect x="3" y="3" width="1" height="1" fill="#1a130e"/><rect x="6" y="3" width="1" height="1" fill="#1a130e"/><rect x="1" y="6" width="8" height="4" fill="${c}"/><rect x="2" y="10" width="2" height="2" fill="#3a3a52"/><rect x="6" y="10" width="2" height="2" fill="#3a3a52"/></svg>`;
+  let k = 0, live = 0, visible = true, timer;
+  function spawn() {
+    if (!visible || document.hidden || live >= (innerWidth < 700 ? 3 : 7)) return;
+    const b = document.createElement('div'); b.className = 'bubble';
+    b.innerHTML = face(COLS[k % COLS.length]) + LINES[k % LINES.length]; k++;
+    const left = Math.random() < .5 ? 2 + Math.random() * 22 : 70 + Math.random() * 24;   // keep mostly to the sides
+    b.style.left = Math.min(left, innerWidth < 700 ? 60 : 88) + '%'; b.style.top = (10 + Math.random() * 78) + '%';
+    b.style.setProperty('--dur', (6 + Math.random() * 3).toFixed(1) + 's');
+    box.appendChild(b); live++;
+    b.addEventListener('animationend', () => { b.remove(); live--; });
+  }
+  if (!reducedMotion) {
+    for (let i = 0; i < 3; i++) setTimeout(spawn, i * 400);
+    timer = setInterval(spawn, 1300);
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(hero);
+  }
+})();
