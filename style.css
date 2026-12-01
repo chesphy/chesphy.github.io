@@ -365,7 +365,7 @@ img { max-width: 100%; display: block; }
 .cc-panel [hidden] { display: none !important; }
 
 /* ================= Pullback (video layout) ================= */
-#pullback { background: radial-gradient(ellipse at 75% 40%, #1d2a44 0, transparent 60%), #141a26; }
+#pullback { background: radial-gradient(ellipse at 20% 30%, #2c3a2a 0, transparent 55%), var(--bg); }
 .pb-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px; align-items: end; margin-bottom: 30px; }
 .pb-head .award { margin-top: 0; }
 .pb-dot { display: inline-block; width: .62em; height: .62em; margin-right: .25em; vertical-align: .02em; border-radius: 50%; background: #e5383b; box-shadow: 0 0 0 .1em #f3ead8, 0 0 0 .17em #1a130e; }
@@ -400,3 +400,6 @@ img { max-width: 100%; display: block; }
 .mail-addr { display: inline-block; font: 700 clamp(15px, 3.6vw, 20px) var(--fun); color: var(--cream); text-decoration: none; padding: 6px 12px;
   background: var(--px-mid); box-shadow: inset 0 0 0 2px var(--px-dark), 3px 3px 0 var(--px-dark); overflow-wrap: anywhere; }
 .mail-addr:hover { color: var(--gold); }
+.pb-features button.on { background: var(--px-wood); }
+.pb-tag { color: var(--muted); }
+.pb-desc { color: var(--text); }
