@@ -1,4 +1,4 @@
-/* Palette borrowed from Claude City: wood, stone, cream, grass, river */
+/* Palette borrowed from Agent City: wood, stone, cream, grass, river */
 :root {
   --px-dark: #1a130e;
   --px-wood: #2b221b;
@@ -114,7 +114,7 @@ img { max-width: 100%; display: block; }
   background: repeating-linear-gradient(90deg, var(--grass) 0 14px, var(--grass-2) 14px 28px); box-shadow: 0 4px 0 var(--px-dark);
 }
 #research { background: radial-gradient(ellipse at 20% 0%, #2c3a2a 0, transparent 55%), var(--bg); }
-#claude-city { background: radial-gradient(ellipse at 80% 20%, #23331f 0, transparent 55%), #1d1813; }
+#agent-city { background: radial-gradient(ellipse at 80% 20%, #23331f 0, transparent 55%), #1d1813; }
 #pullback { background: radial-gradient(ellipse at 20% 30%, #1d2a3a 0, transparent 55%), var(--bg); }
 #hickathon { background: radial-gradient(ellipse at 80% 30%, #3a2420 0, transparent 55%), #1d1813; }
 .wrap { width: 100%; max-width: 1120px; margin: 0 auto; }
@@ -191,7 +191,7 @@ img { max-width: 100%; display: block; }
 .conclusion p:not(.sign) { margin: 0 0 12px; max-width: 80ch; }
 .conclusion b { color: var(--cream); }
 
-/* ---------- claude city window ---------- */
+/* ---------- agent city window ---------- */
 .game-window { padding: 0; overflow: hidden; }
 .gw-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: var(--px-wood); border-bottom: 4px solid var(--px-border); }
 .gw-dot { width: 10px; height: 10px; background: var(--px-light); box-shadow: inset 0 0 0 2px var(--px-dark); }
@@ -283,7 +283,7 @@ img { max-width: 100%; display: block; }
   .bar-fill, .bar-val, .drawer.anim { transition: none; }
 }
 
-/* ================= Claude City full window ================= */
+/* ================= Agent City full window ================= */
 .cc-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px; align-items: end; margin-bottom: 28px; }
 .cc-head .tags { margin-top: 0; }
 .cc-window { padding: 0; overflow: hidden; }

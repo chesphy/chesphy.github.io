@@ -8,24 +8,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Press+Start+2P&family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='2' y='7' width='12' height='8' fill='%23d8c9a8'/%3E%3Cpath d='M1 8h14v-1h-1v-1h-1v-1h-1v-1h-1v-1h-1v-1h-4v1h-1v1h-1v1h-1v1h-1v1h-1z' fill='%23b4472f'/%3E%3Crect x='7' y='10' width='3' height='5' fill='%236d4527'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 12" shape-rendering="crispEdges"%3E%3Cpath fill="%231a130e" d="M2 0h6v1h1v2h-1v-1h-6v1h-1v-2h1z"/%3E%3Cpath fill="%23f3d2b0" d="M2 2h6v1h1v2h-1v1h-6v-1h-1v-2h1z"/%3E%3Crect x="3" y="3" width="1" height="1" fill="%231a130e"/%3E%3Crect x="6" y="3" width="1" height="1" fill="%231a130e"/%3E%3Crect x="4" y="5" width="2" height="1" fill="%23c0504a"/%3E%3Cpath fill="%23e8a33d" d="M1 6h8v1h1v2h-1v-1h-8v1h-1v-2h1z"/%3E%3Crect x="1" y="7" width="8" height="2" fill="%23e8a33d"/%3E%3Crect x="0" y="7" width="1" height="2" fill="%23f3d2b0"/%3E%3Crect x="9" y="7" width="1" height="2" fill="%23f3d2b0"/%3E%3Crect x="2" y="9" width="6" height="1" fill="%233a3a52"/%3E%3Crect x="2" y="10" width="2" height="1" fill="%233a3a52"/%3E%3Crect x="6" y="10" width="2" height="1" fill="%233a3a52"/%3E%3Crect x="2" y="11" width="2" height="1" fill="%231a130e"/%3E%3Crect x="6" y="11" width="2" height="1" fill="%231a130e"/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header id="topbar">
   <a class="brand" href="#top" aria-label="Back to top">
-    <svg class="logo" width="30" height="30" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
-      <rect x="2" y="7" width="12" height="8" fill="#d8c9a8"/>
-      <path d="M1 8h14v-1h-1v-1h-1v-1h-1v-1h-1v-1h-1v-1h-4v1h-1v1h-1v1h-1v1h-1v1h-1z" fill="#b4472f"/>
-      <rect x="7" y="10" width="3" height="5" fill="#6d4527"/>
-      <rect x="3" y="9" width="2" height="2" fill="#5aa9e6"/><rect x="11" y="9" width="2" height="2" fill="#5aa9e6"/>
-    </svg>
+    <svg class="logo" width="30" height="30" viewBox="0 0 10 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1a130e" d="M2 0h6v1h1v2h-1v-1h-6v1h-1v-2h1z"/><path fill="#f3d2b0" d="M2 2h6v1h1v2h-1v1h-6v-1h-1v-2h1z"/><rect x="3" y="3" width="1" height="1" fill="#1a130e"/><rect x="6" y="3" width="1" height="1" fill="#1a130e"/><rect x="4" y="5" width="2" height="1" fill="#c0504a"/><path fill="#e8a33d" d="M1 6h8v1h1v2h-1v-1h-8v1h-1v-2h1z"/><rect x="1" y="7" width="8" height="2" fill="#e8a33d"/><rect x="0" y="7" width="1" height="2" fill="#f3d2b0"/><rect x="9" y="7" width="1" height="2" fill="#f3d2b0"/><rect x="2" y="9" width="6" height="1" fill="#3a3a52"/><rect x="2" y="10" width="2" height="1" fill="#3a3a52"/><rect x="6" y="10" width="2" height="1" fill="#3a3a52"/><rect x="2" y="11" width="2" height="1" fill="#1a130e"/><rect x="6" y="11" width="2" height="1" fill="#1a130e"/></svg>
     <span class="wordmark">Zhou Qi</span>
   </a>
   <nav class="nav" aria-label="Projects">
     <a href="#research" data-nav="research">Research</a>
-    <a href="#claude-city" data-nav="claude-city">Claude City</a>
+    <a href="#agent-city" data-nav="agent-city">Agent City</a>
     <a href="#pullback" data-nav="pullback">Pullback</a>
     <a href="#hickathon" data-nav="hickathon">Hi!ckathon</a>
     <a href="#contact" data-nav="contact">Contact</a>
@@ -35,7 +30,7 @@
 <!-- progress trail: one signpost per project -->
 <ol id="trail" aria-hidden="true">
   <li data-for="research"><span>01</span></li>
-  <li data-for="claude-city"><span>02</span></li>
+  <li data-for="agent-city"><span>02</span></li>
   <li data-for="pullback"><span>03</span></li>
   <li data-for="hickathon"><span>04</span></li>
 </ol>
@@ -116,13 +111,13 @@
     </div>
   </section>
 
-  <!-- ======================= 02 CLAUDE CITY ======================= -->
-  <section id="claude-city" class="project" data-district="Workshop district">
+  <!-- ======================= 02 AGENT CITY ======================= -->
+  <section id="agent-city" class="project" data-district="Workshop district">
     <div class="wrap">
       <header class="p-head cc-head reveal">
         <div>
           <p class="district"><span>02</span> Side project · 2026</p>
-          <h2>Claude City</h2>
+          <h2>Agent City</h2>
           <p class="p-sub">My AI agents, living in a pixel‑art town. Every working session becomes a little character walking between the houses of its district, so I can see at a glance who is busy, who is waiting for me and who has finished.</p>
         </div>
         <div>
@@ -133,15 +128,15 @@
 
       <div class="cc-window px-box reveal" id="city-window">
         <div class="cc-top">
-          <svg class="logo" width="24" height="24" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="7" width="12" height="8" fill="#d8c9a8"/><path d="M1 8h14v-1h-1v-1h-1v-1h-1v-1h-1v-1h-1v-1h-4v1h-1v1h-1v1h-1v1h-1v1h-1z" fill="#b4472f"/><rect x="7" y="10" width="3" height="5" fill="#6d4527"/></svg>
-          <span class="cc-word">Claude City</span>
+          <svg class="logo" width="22" height="26" viewBox="0 0 10 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="#7a4a24" d="M2 0h6v1h1v2h-1v-1h-6v1h-1v-2h1z"/><path fill="#f3d2b0" d="M2 2h6v1h1v2h-1v1h-6v-1h-1v-2h1z"/><rect x="3" y="3" width="1" height="1" fill="#1a130e"/><rect x="6" y="3" width="1" height="1" fill="#1a130e"/><rect x="4" y="5" width="2" height="1" fill="#c0504a"/><path fill="#4a8fe0" d="M1 6h8v1h1v2h-1v-1h-8v1h-1v-2h1z"/><rect x="1" y="7" width="8" height="2" fill="#4a8fe0"/><rect x="0" y="7" width="1" height="2" fill="#f3d2b0"/><rect x="9" y="7" width="1" height="2" fill="#f3d2b0"/><rect x="2" y="9" width="6" height="1" fill="#3a3a52"/><rect x="2" y="10" width="2" height="1" fill="#3a3a52"/><rect x="6" y="10" width="2" height="1" fill="#3a3a52"/><rect x="2" y="11" width="2" height="1" fill="#1a130e"/><rect x="6" y="11" width="2" height="1" fill="#1a130e"/></svg>
+          <span class="cc-word">Agent City</span>
           <span class="cc-pill demo">Demo</span>
           <span class="cc-counters" id="cc-counters"></span>
           <button class="gw-btn" id="city-pause" aria-pressed="false">Pause</button>
         </div>
         <div class="cc-body">
           <div class="gw-screen" id="city-screen">
-            <img id="city-img" src="assets/claude-city-full.webp" data-still="assets/claude-city-full-poster.jpg" alt="Animated view of the whole of Claude City: three districts with their houses, two rivers, a central plaza with a fountain, windmill and lighthouse, and small characters walking around." width="1000" height="1020" loading="lazy">
+            <img id="city-img" src="assets/agent-city.webp" data-still="assets/agent-city-poster.jpg" alt="Animated view of the whole of Agent City: three districts with their houses, two rivers, a central plaza with a fountain, windmill and lighthouse, and small characters walking around." width="1000" height="1020" loading="lazy">
             <div class="lens" id="city-lens" aria-hidden="true"></div>
           </div>
           <aside class="cc-panel" id="cc-panel" aria-label="Agents">

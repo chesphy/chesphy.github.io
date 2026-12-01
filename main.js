@@ -114,7 +114,7 @@ function countUp(n) {
 
 /* ============ nav + trail ============ */
 (function navigation() {
-  const ids = ['research', 'claude-city', 'pullback', 'hickathon', 'contact'];
+  const ids = ['research', 'agent-city', 'pullback', 'hickathon', 'contact'];
   const secs = ids.map(id => document.getElementById(id));
   const trail = $('#trail');
   $$('#trail li').forEach(li => li.addEventListener('click', () => document.getElementById(li.dataset.for).scrollIntoView()));
@@ -262,7 +262,7 @@ addEventListener('resize', () => { const h = $('#chart-volume'); if (h && (h.cli
   $('#bar-note').textContent = Q.neg.note;
 })();
 
-/* ============ Claude City: magnifier ============ */
+/* ============ Agent City: magnifier ============ */
 (function cityLens() {
   const scr = $('#city-screen'), img = $('#city-img'), lens = $('#city-lens'), btn = $('#city-pause');
   if (!scr) return;
@@ -344,7 +344,7 @@ addEventListener('resize', () => { const h = $('#chart-volume'); if (h && (h.cli
 })();
 })();
 
-/* ============ Claude City: agent panel + chat (demo) ============ */
+/* ============ Agent City: agent panel + chat (demo) ============ */
 (function ccPanel() {
   const list = document.getElementById('cc-list'); if (!list) return;
   const $1 = s => document.querySelector(s);
@@ -352,7 +352,7 @@ addEventListener('resize', () => { const h = $('#chart-volume'); if (h && (h.cli
   const D = [
     { id: 'kern', name: 'Cité Kern', color: '#2f7fa8', desc: 'Client work: research, proposals, deliverables.' },
     { id: 'hack', name: 'Port du Hackathon', color: '#d9822b', desc: 'Hackathon projects: Pullback and a mobile app.' },
-    { id: 'admin', name: 'Administrateur de Claude City', color: '#7a5cc2', desc: 'Inspectors who look for ways to improve the city itself.' },
+    { id: 'admin', name: 'Administrateur d’Agent City', color: '#7a5cc2', desc: 'Inspectors who look for ways to improve the city itself.' },
   ];
   const A = [
     { id: 'orion', name: 'Orion', d: 'kern', color: '#ff6b5a', hair: '#1a130e', skin: '#f0c8a0', st: 'working', task: 'Quarterly regulatory watch summary', act: '✍️ Writing summary.md',
@@ -365,9 +365,9 @@ addEventListener('resize', () => { const h = $('#chart-volume'); if (h && (h.cli
       first: 'I sent Noisette to read an API for me while I sketch the screen.' },
     { id: 'noisette', name: 'Noisette', d: 'hack', parent: 'pixel', color: '#e05aa8', hair: '#1a130e', skin: '#a86a45', st: 'done', task: 'Explore the Screenpipe API', act: '✅ Finished just now',
       first: 'Done exploring! I left my notes for Pixel.' },
-    { id: 'indigo', name: 'Indigo', d: 'admin', color: '#4a8fe0', hair: '#5a2a7a', skin: '#f0c8a0', st: 'done', task: 'Ergonomics inspection of Claude City', act: '✅ Finished just now',
+    { id: 'indigo', name: 'Indigo', d: 'admin', color: '#4a8fe0', hair: '#5a2a7a', skin: '#f0c8a0', st: 'done', task: 'Ergonomics inspection of Agent City', act: '✅ Finished just now',
       first: 'Inspection done: bubbles should stay readable at every zoom level.' },
-    { id: 'vanille', name: 'Vanille', d: 'admin', color: '#5cc26a', hair: '#1a130e', skin: '#f3d2b0', st: 'waiting', task: 'Interactivity inspection of Claude City', act: '❓ Finished with a question',
+    { id: 'vanille', name: 'Vanille', d: 'admin', color: '#5cc26a', hair: '#1a130e', skin: '#f3d2b0', st: 'waiting', task: 'Interactivity inspection of Agent City', act: '❓ Finished with a question',
       first: 'Quick question before I go on: should I start with the mini‑map, or with clicking on buildings?', quick: ['Start with the mini-map', 'Clicking on buildings first'] },
   ];
   const REPLIES = [
