@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zhou Qi · Portfolio</title>
+<meta name="description" content="Zhou Qi, AI Consultant Intern and Centrale Lyon engineering student: multilingual NLP research, AI tools and hackathon projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='2' y='7' width='12' height='8' fill='%23d8c9a8'/%3E%3Cpath d='M1 8h14v-1h-1v-1h-1v-1h-1v-1h-1v-1h-1v-1h-4v1h-1v1h-1v1h-1v1h-1v1h-1z' fill='%23b4472f'/%3E%3Crect x='7' y='10' width='3' height='5' fill='%236d4527'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header id="topbar">
+  <a class="brand" href="#top" aria-label="Back to top">
+    <svg class="logo" width="30" height="30" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="2" y="7" width="12" height="8" fill="#d8c9a8"/>
+      <path d="M1 8h14v-1h-1v-1h-1v-1h-1v-1h-1v-1h-1v-1h-4v1h-1v1h-1v1h-1v1h-1v1h-1z" fill="#b4472f"/>
+      <rect x="7" y="10" width="3" height="5" fill="#6d4527"/>
+      <rect x="3" y="9" width="2" height="2" fill="#5aa9e6"/><rect x="11" y="9" width="2" height="2" fill="#5aa9e6"/>
+    </svg>
+    <span class="wordmark">Zhou Qi</span>
+  </a>
+  <nav class="nav" aria-label="Projects">
+    <a href="#research" data-nav="research">Research</a>
+    <a href="#claude-city" data-nav="claude-city">Claude City</a>
+    <a href="#pullback" data-nav="pullback">Pullback</a>
+    <a href="#hickathon" data-nav="hickathon">Hi!ckathon</a>
+    <a href="#contact" data-nav="contact">Contact</a>
+  </nav>
+</header>
+
+<!-- progress trail: one signpost per project -->
+<ol id="trail" aria-hidden="true">
+  <li data-for="research"><span>01</span></li>
+  <li data-for="claude-city"><span>02</span></li>
+  <li data-for="pullback"><span>03</span></li>
+  <li data-for="hickathon"><span>04</span></li>
+</ol>
+
+<main>
+  <!-- ======================= HERO ======================= -->
+  <section id="top" class="hero">
+    <canvas id="meadow" aria-hidden="true"></canvas>
+    <div class="hero-card px-box reveal">
+      <p class="sign">Welcome to my town</p>
+      <h1>Zhou Qi</h1>
+      <p class="role">AI Consultant Intern · Data Science &amp; Multilingual NLP</p>
+      <p class="lead">Engineering student at École Centrale de Lyon, former research student at the University of Tokyo. I study how people talk online, across languages, and I build small AI tools that are fun to use.</p>
+      <ul class="langs" aria-label="Languages">
+        <li><b>FR</b> Français</li><li><b>中</b> 中文</li><li><b>日</b> 日本語</li><li><b>EN</b> English</li>
+      </ul>
+      <a class="btn btn-gold" href="#research">Visit the projects <span aria-hidden="true">↓</span></a>
+    </div>
+    <p class="scroll-hint" aria-hidden="true">scroll</p>
+  </section>
+
+  <!-- ======================= 01 RESEARCH ======================= -->
+  <section id="research" class="project" data-district="Research district">
+    <div class="wrap">
+      <header class="p-head reveal">
+        <p class="district"><span>01</span> Research · University of Tokyo, Toriumi Lab · 2026</p>
+        <h2>Attention peaks &amp; online hostility around Milan‑Cortina 2026</h2>
+        <p class="p-sub">Three corpora of posts on X, collected by keywords during the Winter Olympics: French, Japanese and Traditional Chinese. What does an attention peak really measure, and does hostility look the same in every language?</p>
+      </header>
+
+      <div class="stats reveal">
+        <div class="stat px-box"><b data-count="2426">2,426</b><span>messages coded with the same grid in 3 languages</span></div>
+        <div class="stat px-box"><b data-count="59" data-suffix="%">59%</b><span>of relevant messages are negative, in French <em>and</em> in Japanese</span></div>
+        <div class="stat px-box"><b>2 / 3</b><span>of the largest peaks turned out to be artefacts, not public reactions</span></div>
+      </div>
+
+      <figure class="chart-card px-box reveal" id="fig-volume">
+        <figcaption>
+          <h3>Daily volume of collected posts</h3>
+          <p>Hover the curve. Peaks are where an event meets a keyword list.</p>
+        </figcaption>
+        <div class="chart-controls" role="group" aria-label="Show corpus">
+          <button class="chip on" data-series="fr" aria-pressed="true"><i class="sw sw-fr"></i>French</button>
+          <button class="chip on" data-series="ja" aria-pressed="true"><i class="sw sw-ja"></i>Japanese</button>
+        </div>
+        <div class="chart" id="chart-volume"></div>
+        <details class="table-view"><summary>View as table</summary><div id="table-volume"></div></details>
+      </figure>
+
+      <figure class="chart-card px-box reveal" id="fig-targets">
+        <figcaption>
+          <h3>Same negativity, different targets</h3>
+          <p>Pick a question. Share of relevant messages, all 2,426 messages coded.</p>
+        </figcaption>
+        <div class="chart-controls tabs" role="tablist" aria-label="Question">
+          <button class="chip on" role="tab" aria-selected="true" data-q="neg">How negative?</button>
+          <button class="chip" role="tab" aria-selected="false" data-q="own">Own athletes criticised</button>
+          <button class="chip" role="tab" aria-selected="false" data-q="defend">Own athletes defended</button>
+          <button class="chip" role="tab" aria-selected="false" data-q="target">Main target of hostility</button>
+          <button class="chip" role="tab" aria-selected="false" data-q="pol">Political frame</button>
+        </div>
+        <div class="legend" aria-hidden="true">
+          <span><i class="sw sw-fr"></i>French</span><span><i class="sw sw-ja"></i>Japanese</span><span><i class="sw sw-ch"></i>Trad. Chinese</span>
+        </div>
+        <div class="bars" id="chart-bars" aria-live="polite"></div>
+        <p class="bar-note" id="bar-note"></p>
+      </figure>
+
+      <aside class="conclusion px-box reveal">
+        <p class="sign small">Conclusion</p>
+        <p>An attention peak does not measure how hostile a language sphere is: it marks the point where an event meets a keyword list. Once artefacts are set aside, attention takes three shapes: <b>plateaus</b> that follow competitions, <b>one‑ or two‑day press flashes</b>, and a topic that <b>returns in waves</b>.</p>
+        <p>French and Japanese users are equally negative but aim differently: <b>French users criticise their own athletes</b>, while <b>Japanese users target the media and judges</b> and defend their athletes far more often. In Traditional Chinese, the discussion centres on one athlete in a political frame.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ======================= 02 CLAUDE CITY ======================= -->
+  <section id="claude-city" class="project" data-district="Workshop district">
+    <div class="wrap split wide-media">
+      <header class="p-head reveal">
+        <p class="district"><span>02</span> Side project · 2026</p>
+        <h2>Claude City</h2>
+        <p class="p-sub">My AI agents, living in a pixel‑art town. Every working session becomes a little character walking around the city, so I can see at a glance who is busy and who has finished.</p>
+        <ul class="tags"><li>Pixel art</li><li>Canvas</li><li>Python</li><li>Runs 100% locally</li></ul>
+        <p class="hint-line">Move your cursor over the town to look closer.</p>
+      </header>
+      <div class="game-window px-box reveal" id="city-window">
+        <div class="gw-bar"><span class="gw-dot"></span><span class="gw-dot"></span><span class="gw-dot"></span><span class="gw-title">claude city · live</span>
+          <button class="gw-btn" id="city-pause" aria-pressed="false">Pause</button></div>
+        <div class="gw-screen" id="city-screen">
+          <img id="city-img" src="assets/claude-city.webp" data-still="assets/claude-city-poster.jpg" alt="Animated view of Claude City: a pixel-art town with rivers, houses, a central plaza with a fountain, and small characters walking around." width="1200" height="720" loading="lazy">
+          <div class="lens" id="city-lens" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= 03 PULLBACK ======================= -->
+  <section id="pullback" class="project" data-district="Harbour district">
+    <div class="wrap split rev">
+      <header class="p-head reveal">
+        <p class="district"><span>03</span> Hackathon · October 2026</p>
+        <h2>Pullback</h2>
+        <p class="award">🏆 3rd Prize · Screenpipe × 42Entrepreneurs Hackathon</p>
+        <p class="p-sub">A small menu‑bar companion for macOS and Windows. One gesture, and the context of your day comes back to you.</p>
+        <ul class="tags"><li>Desktop app</li><li>Local‑first</li><li>macOS · Windows</li></ul>
+        <p class="hint-line">Try it: drag the handle down.</p>
+      </header>
+      <div class="desk px-box reveal" id="desk">
+        <div class="menubar"><span class="mb-apple"></span><span>Finder</span><span>File</span><span>Edit</span><span class="mb-right"><span class="mb-icon" title="Pullback"></span><span class="mb-clock" id="mb-clock">09:41</span></span></div>
+        <div class="drawer" id="drawer" style="--pull:0">
+          <div class="drawer-inner">
+            <p class="dr-title">Your day</p>
+            <div class="timeline" aria-hidden="true">
+              <span style="--w:22%;--c:#3987e5"></span><span style="--w:14%;--c:#e8a33d"></span><span style="--w:30%;--c:#199e70"></span><span style="--w:10%;--c:#d95926"></span><span style="--w:24%;--c:#9aa3b5"></span>
+            </div>
+            <div class="dr-cards" aria-hidden="true"><i></i><i></i><i></i></div>
+          </div>
+          <button class="handle" id="handle" aria-label="Pull down to open Pullback"><span></span></button>
+        </div>
+        <div class="desk-wall" aria-hidden="true"><div class="win w1"></div><div class="win w2"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= 04 HI!CKATHON ======================= -->
+  <section id="hickathon" class="project" data-district="Parliament district">
+    <div class="wrap split">
+      <header class="p-head reveal">
+        <p class="district"><span>04</span> Hi! PARIS Hi!ckathon #7 · IP Paris × HEC Paris · November 2026</p>
+        <h2>À sujet égal, un vocabulaire plus intense</h2>
+        <p class="p-sub">AI &amp; Democracy track · Group 45</p>
+        <div class="abstract">
+          <p class="sign small">Abstract</p>
+          <p>Are French parliamentary debates becoming more emotionally intense, or are they simply dealing with more charged topics? We analysed 157,285 speeches from the National Assembly and the Senate (2007–2024) and separated the effect of <em>what</em> is discussed from the effect of <em>how</em> it is said. In the Assembly, the vocabulary of 2022–2024 is clearly more intense than in 2007–2012, and almost all of this rise happens within the same topics. The Senate, used as a control, shows no such jump: the change is specific to the Assembly. The approach is frugal, transparent and runs on a laptop in under a minute.</p>
+        </div>
+        <a class="btn btn-gold" href="hickathon/" target="_blank" rel="noopener">Open the interactive report <span aria-hidden="true">↗</span></a>
+      </header>
+      <div class="hemicycle px-box reveal" aria-hidden="true">
+        <svg id="hemi" viewBox="0 0 320 180" shape-rendering="crispEdges"></svg>
+        <p class="hemi-cap">2007 → 2024 · warmer seats = more intense words</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= CONTACT ======================= -->
+  <section id="contact" class="contact">
+    <div class="contact-card px-box reveal">
+      <p class="sign">Let's talk</p>
+      <h2>Thanks for visiting!</h2>
+      <p>Interested in multilingual NLP, AI adoption or a fun side project? I'd be happy to chat in French, English, Chinese or Japanese.</p>
+      <div class="contact-links">
+        <a class="btn btn-gold" href="https://www.linkedin.com/in/qi-zhou-971a41304" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn" href="mailto:zhouqi20041003@gmail.com">Email me</a>
+      </div>
+    </div>
+    <footer class="foot">© 2026 Zhou Qi · hand‑made pixels</footer>
+  </section>
+</main>
+
+<script src="main.js"></script>
+</body>
+</html>

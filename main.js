@@ -1,0 +1,345 @@
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SVGNS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs = {}, parent) => {
+  const n = document.createElementNS(SVGNS, tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(n);
+  return n;
+};
+
+/* ============ hero meadow (pixel canvas) ============ */
+(function meadow() {
+  const cv = $('#meadow'); if (!cv) return;
+  const ctx = cv.getContext('2d');
+  const P = 6;                       // size of one "pixel"
+  let W, H, field, walkers = [], trees = [], flowers = [], t = 0;
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  function build() {
+    W = Math.ceil(cv.clientWidth / P); H = Math.ceil(cv.clientHeight / P);
+    cv.width = W; cv.height = H;
+    field = document.createElement('canvas'); field.width = W; field.height = H;
+    const f = field.getContext('2d');
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const n = (Math.sin(x * 1.7 + y * 3.1) + Math.sin(x * .37 - y * .53)) * .5;
+      f.fillStyle = n > .45 ? '#4f8a44' : n < -.5 ? '#38612f' : '#3f6b38';
+      f.fillRect(x, y, 1, 1);
+    }
+    // river (wavy band)
+    const ry = Math.round(H * .78);
+    for (let x = 0; x < W; x++) {
+      const yy = ry + Math.round(Math.sin(x / 9) * 2);
+      f.fillStyle = '#e9dcb4'; f.fillRect(x, yy - 4, 1, 1); f.fillRect(x, yy + 4, 1, 1);
+      f.fillStyle = '#3b7fd1'; f.fillRect(x, yy - 3, 1, 7);
+      f.fillStyle = '#2f69b3'; f.fillRect(x, yy + 1, 1, 2);
+    }
+    // path
+    const px = Math.round(W * .5);
+    for (let y = 0; y < ry - 4; y++) { f.fillStyle = '#d8c9a8'; f.fillRect(px - 2, y, 5, 1); f.fillStyle = '#c4b38f'; if (y % 3 === 0) f.fillRect(px - 2 + (y % 5), y, 1, 1); }
+    f.fillStyle = '#7a5230'; f.fillRect(px - 3, ry - 4, 7, 9); f.fillStyle = '#5a3a22'; for (let i = 0; i < 9; i += 2) f.fillRect(px - 3, ry - 4 + i, 7, 1);
+    trees = []; flowers = [];
+    const nT = Math.round(W * H / 260);
+    for (let i = 0; i < nT; i++) {
+      const x = Math.round(rnd(1, W - 4)), y = Math.round(rnd(1, H - 6));
+      if (Math.abs(x - px) < 6 || Math.abs(y - ry) < 7) continue;
+      if (x > W * .22 && x < W * .78 && y > H * .2 && y < H * .72) continue; // keep center clear for the card
+      trees.push({ x, y });
+    }
+    trees.sort((a, b) => a.y - b.y);
+    for (let i = 0; i < nT * 2; i++) flowers.push({ x: Math.round(rnd(0, W)), y: Math.round(rnd(0, H)), c: ['#ffd6ec', '#fff3b8', '#ffffff', '#d6f0ff'][i % 4] });
+    for (const fl of flowers) { f.fillStyle = fl.c; f.fillRect(fl.x, fl.y, 1, 1); }
+    for (const tr of trees) {
+      f.fillStyle = '#5a3a22'; f.fillRect(tr.x + 1, tr.y + 3, 1, 2);
+      f.fillStyle = '#1f4a22'; f.fillRect(tr.x, tr.y, 3, 3); f.fillRect(tr.x + 1, tr.y - 1, 1, 1);
+      f.fillStyle = '#2f7a34'; f.fillRect(tr.x, tr.y, 2, 2);
+    }
+    const cols = ['#e8a33d', '#3987e5', '#d95926', '#199e70', '#ffd6ec', '#b48ee0'];
+    walkers = Array.from({ length: Math.max(6, Math.round(W / 22)) }, (_, i) => ({
+      x: rnd(2, W - 3), y: i % 3 === 0 ? rnd(2, ry - 8) : rnd(2, H - 3), vx: rnd(-.25, .25), vy: rnd(-.12, .12), c: cols[i % cols.length], onPath: i % 3 === 0
+    }));
+    walkers.forEach(w => { if (w.onPath) { w.x = px; w.vx = 0; w.vy = rnd(.12, .25) * (Math.random() < .5 ? -1 : 1); } });
+  }
+  function frame() {
+    t++;
+    ctx.drawImage(field, 0, 0);
+    // water sparkle
+    const ry = Math.round(H * .78);
+    ctx.fillStyle = '#9cc8f5';
+    for (let x = (t >> 1) % 11; x < W; x += 11) ctx.fillRect(x, ry - 1 + Math.round(Math.sin(x / 9) * 2), 2, 1);
+    for (const w of walkers) {
+      w.x += w.vx; w.y += w.vy;
+      if (w.onPath) { if (w.y < 1 || w.y > ry - 7) w.vy *= -1; }
+      else {
+        if (w.x < 1 || w.x > W - 3) w.vx *= -1;
+        if (w.y < 1 || w.y > H - 4 || Math.abs(w.y - ry) < 6) w.vy *= -1;
+        if (Math.random() < .01) { w.vx = rnd(-.25, .25); w.vy = rnd(-.12, .12); }
+      }
+      const x = Math.round(w.x), y = Math.round(w.y), step = (t >> 3) % 2;
+      ctx.fillStyle = '#f0c8a0'; ctx.fillRect(x, y, 2, 1);           // head
+      ctx.fillStyle = '#1a130e'; ctx.fillRect(x, y - 1, 2, 1);       // hair
+      ctx.fillStyle = w.c; ctx.fillRect(x, y + 1, 2, 1);             // body
+      ctx.fillStyle = '#1a130e'; ctx.fillRect(x + step, y + 2, 1, 1);// legs
+    }
+  }
+  let raf, last = 0, visible = true;
+  function loop(ts) { raf = requestAnimationFrame(loop); if (!visible || ts - last < 90) return; last = ts; frame(); }
+  build(); frame();
+  if (!reduced) raf = requestAnimationFrame(loop);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(cv);
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { build(); frame(); }, 150); });
+})();
+
+/* ============ reveal + count-up ============ */
+const io = new IntersectionObserver(entries => {
+  for (const e of entries) if (e.isIntersecting) {
+    e.target.classList.add('in'); io.unobserve(e.target);
+    $$('[data-count]', e.target).forEach(countUp);
+  }
+}, { threshold: .15 });
+$$('.reveal').forEach(n => io.observe(n));
+function countUp(n) {
+  const end = +n.dataset.count, suf = n.dataset.suffix || '';
+  if (reduced) return;
+  const t0 = performance.now(), D = 1100;
+  const tick = now => {
+    const p = Math.min(1, (now - t0) / D), v = Math.round(end * (1 - Math.pow(1 - p, 3)));
+    n.textContent = v.toLocaleString('en-US') + suf;
+    if (p < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
+/* ============ nav + trail ============ */
+(function navigation() {
+  const ids = ['research', 'claude-city', 'pullback', 'hickathon', 'contact'];
+  const secs = ids.map(id => document.getElementById(id));
+  const trail = $('#trail');
+  $$('#trail li').forEach(li => li.addEventListener('click', () => document.getElementById(li.dataset.for).scrollIntoView()));
+  function update() {
+    const mid = innerHeight * .45;
+    let cur = null;
+    secs.forEach(s => { const r = s.getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) cur = s.id; });
+    $$('.nav a').forEach(a => a.classList.toggle('on', a.dataset.nav === cur));
+    const idx = ids.indexOf(cur);
+    trail.classList.toggle('show', idx >= 0 && idx < 4);
+    $$('#trail li').forEach((li, i) => { li.classList.toggle('on', i === idx); li.classList.toggle('done', i < idx); });
+  }
+  addEventListener('scroll', update, { passive: true }); update();
+})();
+
+/* ============ chart 1: daily volume ============ */
+function volumeChart() {
+  const host = $('#chart-volume'); if (!host) return;
+  host.innerHTML = '';
+  const narrow = host.clientWidth < 600;
+  volumeChart.narrow = narrow;
+  const days = [];
+  for (let d = 26; d <= 31; d++) days.push({ d, m: 1 });
+  for (let d = 1; d <= 28; d++) days.push({ d, m: 2 });
+  const S = {
+    fr: { name: 'French', color: 'var(--fr)', v: [null,3,20,15,11,10,16,24,14,12,16,35,48,84,38,36,80,166,62,45,74,44,96,48,23,70,56,37,22,21,10,10,5,6] },
+    ja: { name: 'Japanese', color: 'var(--ja)', v: [4,6,11,9,4,16,9,20,27,18,14,32,40,52,116,23,28,36,64,59,62,54,55,59,67,77,59,61,45,35,23,24,17,20] },
+  };
+  const notes = [
+    { s: 'fr', i: 17, text: 'One automated account', short: 'Bot account', sub: '124 posts in 24 min', dx: 12 },
+    { s: 'fr', i: 22, text: 'Biathlon relay', short: 'Biathlon', sub: 'written by the public', dx: -12 },
+    { s: 'ja', i: 14, text: 'Press flash', short: 'Press flash', sub: 'one day of headlines', dx: -12 },
+    { s: 'ja', i: 25, text: 'Figure skating plateau', short: 'Skating', sub: 'a lasting topic', dx: 12, dy: -8 },
+  ];
+  const label = i => `${String(days[i].d).padStart(2, '0')}/${String(days[i].m).padStart(2, '0')}`;
+  const VW = narrow ? 520 : 900, VH = narrow ? 440 : 360, m = narrow ? { l: 44, r: 12, t: 30, b: 40 } : { l: 40, r: 16, t: 20, b: 34 };
+  const FS = narrow ? 17 : 12;
+  const iw = VW - m.l - m.r, ih = VH - m.t - m.b, ymax = 180;
+  const x = i => m.l + i * iw / (days.length - 1);
+  const y = v => m.t + ih - v / ymax * ih;
+  const svg = el('svg', { viewBox: `0 0 ${VW} ${VH}`, style: `font-size:${FS}px`, role: 'img', 'aria-label': 'Line chart of daily post volume, French and Japanese corpora, 26 January to 28 February 2026.' }, host);
+  const g = el('g', { class: 'grid' }, svg), ax = el('g', { class: 'axis' }, svg);
+  for (let v = 0; v <= ymax; v += 30) {
+    el('line', { x1: m.l, x2: VW - m.r, y1: y(v), y2: y(v), class: v === 0 ? 'baseline' : '' }, g);
+    el('text', { x: m.l - 8, y: y(v) + 4, 'text-anchor': 'end' }, ax).textContent = v;
+  }
+  days.forEach((dd, i) => { if (i % (narrow ? 8 : 4) === 0) el('text', { x: x(i), y: VH - 10, 'text-anchor': 'middle' }, ax).textContent = label(i); });
+  // opening ceremony marker
+  const op = 11; el('line', { x1: x(op), x2: x(op), y1: m.t, y2: m.t + ih, stroke: '#ffffff30', 'stroke-dasharray': '4 4' }, svg);
+  el('text', { x: x(op) + 6, y: m.t - 8, fill: 'var(--muted)', 'font-size': FS - 1 }, svg).textContent = narrow ? 'Opening' : 'Opening 06/02';
+  const groups = {};
+  for (const k in S) {
+    const s = S[k], gg = el('g', { class: 'series', 'data-s': k }, svg);
+    const pts = s.v.map((v, i) => v == null ? null : [x(i), y(v)]).filter(Boolean);
+    const d = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ',' + p[1].toFixed(1)).join('');
+    el('path', { class: 'area', d: d + `L${pts.at(-1)[0]},${y(0)}L${pts[0][0]},${y(0)}Z`, fill: s.color }, gg);
+    const line = el('path', { class: 'line', d, stroke: s.color }, gg);
+    if (!reduced) {
+      const len = line.getTotalLength(); line.style.strokeDasharray = len; line.style.strokeDashoffset = len;
+      new IntersectionObserver(([e], o) => { if (e.isIntersecting) { line.style.transition = 'stroke-dashoffset 1.6s ease'; line.style.strokeDashoffset = 0; o.disconnect(); } }, { threshold: .3 }).observe(host);
+    }
+    // direct label at end of series
+    el('text', { x: x(days.length - 1) - 2, y: y(s.v.at(-1)) - 8, 'text-anchor': 'end', fill: 'var(--text)', 'font-size': FS, 'font-weight': 700 }, gg).textContent = s.name;
+    groups[k] = gg;
+  }
+  for (const n of notes) {
+    const v = S[n.s].v[n.i], a = el('g', { class: 'anno', 'data-s': n.s }, groups[n.s]);
+    const tx = x(n.i) + n.dx, ty = y(v) - 14 + (n.dy || 0);
+    el('circle', { cx: x(n.i), cy: y(v), r: 4.5, fill: S[n.s].color, stroke: 'var(--surface)', 'stroke-width': 2 }, a);
+    const anchor = n.dx > 0 ? 'start' : n.dx < 0 ? 'end' : 'middle';
+    if (narrow) { el('text', { x: tx, y: ty + 4, 'text-anchor': anchor, 'font-weight': 700, 'font-size': FS - 2 }, a).textContent = n.short; continue; }
+    el('text', { x: tx, y: ty - 13, 'text-anchor': anchor, 'font-weight': 700 }, a).textContent = n.text;
+    el('text', { x: tx, y: ty, 'text-anchor': anchor, fill: 'var(--muted)' }, a).textContent = n.sub;
+  }
+  // hover layer
+  const cross = el('line', { class: 'crosshair', y1: m.t, y2: m.t + ih, opacity: 0 }, svg);
+  const dots = {}; for (const k in S) dots[k] = el('circle', { r: 5, fill: S[k].color, stroke: 'var(--surface)', 'stroke-width': 2, opacity: 0 }, svg);
+  const tip = document.createElement('div'); tip.className = 'tip'; host.appendChild(tip);
+  const hit = el('rect', { x: m.l, y: m.t, width: iw, height: ih, fill: 'transparent' }, svg);
+  const on = { fr: true, ja: true };
+  function show(ev) {
+    const r = svg.getBoundingClientRect(), sx = (ev.clientX - r.left) * VW / r.width;
+    const i = Math.max(0, Math.min(days.length - 1, Math.round((sx - m.l) / iw * (days.length - 1))));
+    cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.setAttribute('opacity', 1);
+    let rows = '';
+    for (const k in S) {
+      const v = S[k].v[i], vis = on[k] && v != null;
+      dots[k].setAttribute('opacity', vis ? 1 : 0);
+      if (vis) { dots[k].setAttribute('cx', x(i)); dots[k].setAttribute('cy', y(v)); }
+      if (on[k]) rows += `<div class="row"><i class="sw sw-${k}"></i>${S[k].name}<span class="v">${v == null ? '–' : v}</span></div>`;
+    }
+    tip.innerHTML = `<b>${label(i)}/2026</b>${rows}`;
+    const px = x(i) / VW * r.width, tw = tip.offsetWidth;
+    tip.style.left = Math.min(r.width - tw, Math.max(0, px + (px > r.width / 2 ? -tw - 14 : 14))) + 'px';
+    tip.style.top = '38%'; tip.classList.add('show');
+  }
+  function hide() { cross.setAttribute('opacity', 0); for (const k in dots) dots[k].setAttribute('opacity', 0); tip.classList.remove('show'); }
+  hit.addEventListener('pointermove', show); hit.addEventListener('pointerdown', show); hit.addEventListener('pointerleave', hide);
+  $$('#fig-volume [data-series]').forEach(b => b.addEventListener('click', () => {
+    const k = b.dataset.series;
+    if (on[k] && Object.values(on).filter(Boolean).length === 1) return; // keep at least one
+    on[k] = !on[k]; b.classList.toggle('on', on[k]); b.setAttribute('aria-pressed', on[k]);
+    groups[k].classList.toggle('off', !on[k]);
+  }));
+  // table view
+  let h = '<div class="scroll"><table><tr><th>Date</th><th>French</th><th>Japanese</th></tr>';
+  days.forEach((_, i) => { h += `<tr><td>${label(i)}</td><td>${S.fr.v[i] ?? '–'}</td><td>${S.ja.v[i]}</td></tr>`; });
+  $('#table-volume').innerHTML = h + '</table></div><p>Values read from the figures of the pilot report (UTC).</p>';
+}
+volumeChart();
+addEventListener('resize', () => { const h = $('#chart-volume'); if (h && (h.clientWidth < 600) !== volumeChart.narrow) volumeChart(); });
+
+/* ============ chart 2: question tabs -> bars ============ */
+(function barChart() {
+  const host = $('#chart-bars'); if (!host) return;
+  const C = [{ k: 'fr', n: 'French' }, { k: 'ja', n: 'Japanese' }, { k: 'ch', n: 'Trad. Chinese' }];
+  const Q = {
+    neg:    { v: { fr: 59, ja: 59, ch: 85 }, note: 'Share of relevant messages that attack, criticise or mock someone. French and Japanese are exactly level.' },
+    own:    { v: { fr: 51, ja: 23, ch: null }, note: 'Among messages about an athlete of their own country, the share that is negative. Japanese users criticise their own athletes half as often.' },
+    defend: { v: { fr: 6, ja: 35, ch: null }, note: 'Messages about an athlete of their own country that defend them against someone: six times more frequent in Japanese.' },
+    target: { v: { fr: 37, ja: 27, ch: 47 }, sub: { fr: 'own athletes', ja: 'the media', ch: 'foreign athletes' }, note: 'Biggest target among negative messages, as a share of them. Each language aims somewhere else.' },
+    pol:    { v: { fr: 2, ja: 10, ch: 69 }, note: 'Messages about an athlete that frame them politically (nationality, identity). In Chinese, almost all about one athlete, Eileen Gu.' },
+  };
+  host.innerHTML = C.map(c => `<div class="bar-row" data-c="${c.k}"><div class="lbl">${c.n}<small></small></div>
+    <div class="bar-track"><div class="bar-fill" style="background:var(--${c.k})"></div><span class="bar-val"></span></div></div>`).join('');
+  function render(q) {
+    const d = Q[q];
+    C.forEach(c => {
+      const row = $(`[data-c="${c.k}"]`, host), v = d.v[c.k];
+      const fill = $('.bar-fill', row), val = $('.bar-val', row);
+      $('small', row).textContent = d.sub ? d.sub[c.k] : '';
+      fill.classList.toggle('na', v == null); val.classList.toggle('na', v == null);
+      if (v == null) { val.textContent = 'not applicable: almost no own-country athletes'; fill.style.width = ''; return; }
+      fill.style.width = v + '%'; val.style.left = `calc(${v}% + 10px)`; val.textContent = v + '%';
+    });
+    $('#bar-note').textContent = d.note;
+  }
+  const tabs = $$('#fig-targets [data-q]');
+  tabs.forEach(b => b.addEventListener('click', () => {
+    tabs.forEach(t => { t.classList.toggle('on', t === b); t.setAttribute('aria-selected', t === b); });
+    render(b.dataset.q);
+  }));
+  // start empty, grow when visible
+  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { render('neg'); o.disconnect(); } }, { threshold: .3 }).observe(host);
+  $('#bar-note').textContent = Q.neg.note;
+})();
+
+/* ============ Claude City: magnifier ============ */
+(function cityLens() {
+  const scr = $('#city-screen'), img = $('#city-img'), lens = $('#city-lens'), btn = $('#city-pause');
+  if (!scr) return;
+  const anim = img.getAttribute('src'), still = img.dataset.still, Z = 2.6;
+  let paused = false;
+  const setBg = () => { lens.style.backgroundImage = `url("${paused ? still : anim}")`; };
+  setBg();
+  function move(ev) {
+    const r = scr.getBoundingClientRect(), lw = lens.offsetWidth;
+    const px = ev.clientX - r.left, py = ev.clientY - r.top;
+    lens.style.left = px - lw / 2 + 'px'; lens.style.top = py - lw / 2 + 'px';
+    lens.style.backgroundSize = `${r.width * Z}px ${r.height * Z}px`;
+    lens.style.backgroundPosition = `${-(px * Z - lw / 2)}px ${-(py * Z - lw / 2)}px`;
+  }
+  scr.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { scr.classList.add('zoom'); move(e); } });
+  scr.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') scr.classList.remove('zoom'); });
+  scr.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { scr.classList.toggle('zoom'); move(e); } });
+  btn.addEventListener('click', () => {
+    paused = !paused; img.src = paused ? still : anim; setBg();
+    btn.textContent = paused ? 'Play' : 'Pause'; btn.setAttribute('aria-pressed', paused);
+  });
+  if (reduced) btn.click();
+})();
+
+/* ============ Pullback: drag the drawer ============ */
+(function pullback() {
+  const drawer = $('#drawer'), handle = $('#handle'), desk = $('#desk'); if (!drawer) return;
+  const clock = $('#mb-clock');
+  const tickClock = () => { const d = new Date(); clock.textContent = d.toTimeString().slice(0, 5); };
+  tickClock(); setInterval(tickClock, 20000);
+  const MAX = () => Math.min(320, desk.clientHeight - 70);
+  let pull = 0, drag = null;
+  const set = (p, animate) => { pull = Math.max(0, Math.min(1, p)); drawer.classList.toggle('anim', !!animate);
+    drawer.style.setProperty('--pull', pull); drawer.style.height = pull * MAX() + 'px'; drawer.classList.toggle('open', pull > .2); };
+  handle.addEventListener('pointerdown', e => { drag = { y: e.clientY, p: pull, moved: false }; handle.setPointerCapture(e.pointerId); handle.classList.remove('nudge'); });
+  handle.addEventListener('pointermove', e => { if (!drag) return; const dy = e.clientY - drag.y; if (Math.abs(dy) > 3) drag.moved = true; set(drag.p + dy / MAX()); });
+  const end = () => { if (!drag) return; const moved = drag.moved, start = drag.p; drag = null;
+    if (!moved) set(start > .5 ? 0 : 1, true); else set(pull > .35 ? 1 : 0, true); };
+  handle.addEventListener('pointerup', end); handle.addEventListener('pointercancel', end);
+  handle.addEventListener('keydown', e => { if (e.key === 'ArrowDown') set(1, true); if (e.key === 'ArrowUp' || e.key === 'Escape') set(0, true); });
+  set(0);
+  new IntersectionObserver(([e], o) => {
+    if (!e.isIntersecting) return; o.disconnect();
+    if (reduced) return;
+    setTimeout(() => { if (pull === 0 && !drag) { set(1, true); setTimeout(() => { if (!drag) { set(0, true); handle.classList.add('nudge'); } }, 1600); } }, 700);
+  }, { threshold: .6 }).observe(desk);
+})();
+
+/* ============ Hi!ckathon: pixel hemicycle ============ */
+(function hemicycle() {
+  const svg = $('#hemi'); if (!svg) return;
+  const cx = 160, cy = 165, seats = [];
+  for (let r = 0; r < 7; r++) {
+    const R = 52 + r * 15, n = Math.round(Math.PI * R / 11);
+    for (let i = 0; i <= n; i++) {
+      const a = Math.PI - i / n * Math.PI;
+      const sx = cx + Math.cos(a) * R, sy = cy - Math.sin(a) * R;
+      seats.push(el('rect', { class: 'seat', x: (sx - 4).toFixed(1), y: (sy - 4).toFixed(1), width: 8, height: 8, fill: '#3a4a5e', 'data-r': r }, svg));
+    }
+  }
+  el('rect', { x: cx - 22, y: cy - 16, width: 44, height: 14, fill: '#6d4527' }, svg);
+  el('rect', { x: cx - 22, y: cy - 16, width: 44, height: 3, fill: '#8e7656' }, svg);
+  // warm gradient = more intense vocabulary
+  const heat = ['#3a4a5e', '#5a5a6a', '#8a6a5a', '#b4774a', '#d95926', '#e8a33d'];
+  function warm(level) { seats.forEach((s, i) => { const k = Math.max(0, Math.min(heat.length - 1, Math.round(level * (heat.length - 1) * (0.55 + 0.45 * Math.sin(i * 12.9898) ** 2)))); s.setAttribute('fill', heat[k]); }); }
+  let anim = 0;
+  new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting || reduced) { if (reduced) warm(.8); return; }
+    cancelAnimationFrame(anim); const t0 = performance.now();
+    const step = now => { const p = Math.min(1, (now - t0) / 2200); warm(p * .85); if (p < 1) anim = requestAnimationFrame(step); };
+    anim = requestAnimationFrame(step);
+  }, { threshold: .5 }).observe(svg);
+  svg.addEventListener('pointerover', e => {
+    if (!e.target.classList.contains('seat')) return;
+    const bb = e.target.getBBox();
+    seats.forEach(s => { const b = s.getBBox(), d = Math.hypot(b.x - bb.x, b.y - bb.y);
+      if (d < 26) { s.setAttribute('fill', d < 3 ? '#ffe9b0' : '#e8a33d'); } });
+  });
+})();
+})();
